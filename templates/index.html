@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>敦煌襦裙智能体 · 千载衣冠</title>
+<style>
+  :root {
+    --ink: #263c3a;
+    --ink-soft: #64726c;
+    --teal: #255c58;
+    --teal-deep: #173f3d;
+    --cinnabar: #a45043;
+    --gold: #bd9356;
+    --sand: #eee5d6;
+    --paper: #faf7f0;
+    --white: #fffdf9;
+    --line: #ded3c1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 8% 12%, rgba(164, 80, 67, .08), transparent 25%),
+      radial-gradient(circle at 92% 85%, rgba(37, 92, 88, .10), transparent 28%),
+      var(--sand);
+    height: 100vh;
+    overflow: hidden;
+  }
+  button, textarea { font: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
+
+  .topbar {
+    height: 78px;
+    padding: 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250, 247, 240, .88);
+    border-bottom: 1px solid rgba(189, 147, 86, .28);
+    backdrop-filter: blur(14px);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: #f8ead4;
+    background: var(--cinnabar);
+    border: 1px solid #893e34;
+    outline: 1px solid rgba(164, 80, 67, .35);
+    outline-offset: 3px;
+    font: 23px "STSong", "SimSun", serif;
+    transform: rotate(-2deg);
+  }
+  .brand-eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+  .brand-title {
+    font: 600 20px "STSong", "SimSun", serif;
+    letter-spacing: 3px;
+  }
+  .brand-title span { color: #8b8172; font: 12px "Microsoft YaHei", sans-serif; letter-spacing: 1px; margin-left: 10px; }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    color: #6f756d;
+    background: rgba(255, 253, 249, .7);
+    font-size: 12px;
+  }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #719477; box-shadow: 0 0 0 3px rgba(113, 148, 119, .13); }
+
+  .workspace {
+    max-width: 1440px;
+    height: calc(100vh - 78px);
+    margin: 0 auto;
+    padding: 26px 30px 30px;
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .side-panel {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 26px 20px 20px;
+    color: #eee7da;
+    background:
+      linear-gradient(rgba(23, 63, 61, .96), rgba(23, 63, 61, .98)),
+      repeating-linear-gradient(45deg, transparent 0 8px, rgba(255,255,255,.03) 8px 9px);
+    border-radius: 4px 24px 4px 4px;
+    box-shadow: 0 18px 45px rgba(41, 49, 43, .12);
+    position: relative;
+  }
+  .side-panel::after {
+    content: "";
+    position: absolute;
+    width: 116px;
+    height: 116px;
+    right: -42px;
+    bottom: -42px;
+    border: 1px solid rgba(189, 147, 86, .18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 14px rgba(189, 147, 86, .05), 0 0 0 28px rgba(189, 147, 86, .04);
+    pointer-events: none;
+  }
+  .section-kicker { color: #c5a773; font-size: 9px; letter-spacing: 3px; }
+  .side-heading h2 { margin-top: 9px; font: 22px "STSong", "SimSun", serif; letter-spacing: 2px; }
+  .side-heading p { margin-top: 10px; color: #aebbb3; font-size: 12px; line-height: 1.8; }
+  .question-list { display: grid; gap: 9px; margin-top: 10px; }
+  .question-head { display: flex; align-items: center; justify-content: space-between; margin-top: 25px; }
+  .question-head-label { color: #c5a773; font-size: 9px; letter-spacing: 2px; }
+  .question-refresh {
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    color: #c5a773;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(197,167,115,.25);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform .4s, background .2s, border-color .2s;
+  }
+  .question-refresh:hover { background: rgba(255,255,255,.12); border-color: rgba(197,167,115,.55); transform: rotate(180deg); }
+  .question-refresh:disabled { opacity: .4; cursor: not-allowed; }
+  .question-refresh.spinning { animation: spin .5s linear; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .question {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 25px 1fr 14px;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 11px;
+    color: #d9ded7;
+    text-align: left;
+    line-height: 1.65;
+    font-size: 12px;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid rgba(222, 211, 193, .11);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .question:hover { background: rgba(255,255,255,.09); border-color: rgba(197, 167, 115, .45); transform: translateX(3px); }
+  .question-no { color: #c5a773; font: 11px Georgia, serif; }
+  .question-arrow { color: #c5a773; opacity: 0; transition: opacity .2s; }
+  .question:hover .question-arrow { opacity: 1; }
+  .culture-note { margin-top: 25px; padding: 17px 4px 0; border-top: 1px solid rgba(222, 211, 193, .14); }
+  .note-label { color: #c5a773; font-size: 10px; letter-spacing: 2px; }
+  .culture-note p { margin-top: 8px; color: #aebbb3; font-size: 11px; line-height: 2; }
+
+  .chat-panel {
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: var(--paper);
+    border: 1px solid rgba(189, 147, 86, .26);
+    border-radius: 18px 4px 18px 4px;
+    box-shadow: 0 18px 45px rgba(70, 58, 42, .08);
+    overflow: hidden;
+  }
+  .chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 24px;
+    border-bottom: 1px solid #e8dfd1;
+    background: rgba(255, 253, 249, .75);
+  }
+  .chat-head-title { font: 16px "STSong", "SimSun", serif; letter-spacing: 2px; }
+  .chat-head-sub { color: #999081; font-size: 10px; margin-top: 4px; letter-spacing: 1px; }
+  .online { color: #758678; font-size: 11px; display: flex; align-items: center; gap: 7px; }
+  .online::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #719477; }
+
+  .chat { overflow-y: auto; padding: 28px 30px; scroll-behavior: smooth; }
+  .chat::-webkit-scrollbar { width: 6px; }
+  .chat::-webkit-scrollbar-thumb { background: #d6c9b6; border-radius: 10px; }
+  .welcome { padding: 8px 0 27px; border-bottom: 1px solid #e9e0d3; margin-bottom: 26px; position: relative; }
+  .welcome-kicker { color: var(--cinnabar); font-size: 10px; letter-spacing: 3px; }
+  .welcome h1 {
+    margin-top: 12px;
+    color: var(--teal-deep);
+    font: 38px/1.45 "STSong", "SimSun", serif;
+    letter-spacing: 4px;
+    font-weight: 500;
+  }
+  .welcome > p { max-width: 600px; margin-top: 12px; color: #7c7d72; font-size: 13px; line-height: 1.9; }
+  .capabilities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
+  .capabilities span { padding: 6px 11px; color: #786b57; background: #f1e9dc; border: 1px solid #e2d5c0; border-radius: 3px; font-size: 11px; }
+  .welcome-seal {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    color: var(--cinnabar);
+    border: 1px solid rgba(164, 80, 67, .45);
+    outline: 1px solid rgba(164, 80, 67, .15);
+    outline-offset: 5px;
+    font: 28px "STSong", "SimSun", serif;
+    transform: rotate(3deg);
+  }
+
+  .msg { display: flex; gap: 10px; max-width: 82%; margin-bottom: 22px; }
+  .msg.user { margin-left: auto; flex-direction: row-reverse; }
+  .avatar {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #f5ecdd;
+    background: var(--teal);
+    font: 13px "STSong", "SimSun", serif;
+  }
+  .msg.user .avatar { background: #b48b59; font-family: "Microsoft YaHei", sans-serif; font-size: 11px; }
+  .msg-content { min-width: 0; }
+  .bubble { padding: 13px 16px; font-size: 14px; line-height: 1.85; white-space: pre-wrap; word-break: break-word; }
+  .msg.bot .bubble { background: var(--white); border: 1px solid #e6dccb; border-radius: 3px 15px 15px 15px; box-shadow: 0 5px 15px rgba(80, 66, 45, .035); }
+  .msg.user .bubble { color: #f9f4e9; background: var(--teal); border-radius: 15px 3px 15px 15px; }
+  .retrieved { margin-top: 8px; padding: 10px 12px; background: #f2ecdf; border-left: 2px solid #c1a06d; }
+  .retrieved-title { display: block; color: #8a7657; font-size: 10px; letter-spacing: 1px; margin-bottom: 5px; }
+  .retrieved .src { display: block; color: #8a8275; font-size: 11px; line-height: 1.8; }
+
+  .composer-wrap { padding: 15px 24px 14px; background: #f5f0e6; border-top: 1px solid #e4dac9; }
+  .composer { padding: 11px 13px 10px; background: var(--white); border: 1px solid #d9ccb8; border-radius: 12px; transition: border-color .2s, box-shadow .2s; }
+  .composer:focus-within { border-color: #8c9f91; box-shadow: 0 0 0 3px rgba(37, 92, 88, .06); }
+  .composer textarea { width: 100%; height: 45px; resize: none; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 14px; line-height: 1.7; }
+  .composer textarea::placeholder { color: #aaa294; }
+  .composer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .shortcut { color: #aaa294; font-size: 10px; }
+  kbd { padding: 2px 4px; background: #f3eee5; border: 1px solid #e2d9ca; border-radius: 3px; font-family: inherit; }
+  #sendBtn {
+    min-width: 86px;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    color: #fff8ea;
+    background: var(--teal);
+    border: 0;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  #sendBtn:hover:not(:disabled) { background: var(--teal-deep); transform: translateY(-1px); }
+  #sendBtn:disabled { background: #a7aaa1; cursor: not-allowed; }
+  .composer-actions { display: flex; align-items: center; gap: 8px; }
+  #imageBtn {
+    min-width: 108px;
+    padding: 8px 13px;
+    color: var(--teal);
+    background: #f7f0e4;
+    border: 1px solid #cdb993;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  #imageBtn:hover:not(:disabled) { background: #eee2cf; border-color: #a99165; }
+  #imageBtn:disabled { color: #96968e; background: #ece9e1; cursor: not-allowed; }
+  .image-cat {
+    padding: 7px 22px 7px 10px;
+    color: var(--teal-deep);
+    background: #f7f0e4;
+    border: 1px solid #cdb993;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238d7853'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    transition: background .2s, border-color .2s;
+  }
+  .image-cat:hover { border-color: #a99165; }
+  .image-cat:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 2px rgba(16,121,106,.15); }
+  .composer-note { margin-top: 8px; color: #a09889; text-align: center; font-size: 10px; }
+  .image-card { min-width: min(420px, 58vw); }
+  .image-card-title { color: var(--teal-deep); font: 16px "STSong", "SimSun", serif; letter-spacing: 2px; margin-bottom: 8px; }
+  .image-status { color: #777b72; font-size: 12px; }
+  .image-status.error { color: var(--cinnabar); line-height: 1.7; }
+  .progress-track { height: 4px; margin-top: 12px; overflow: hidden; background: #e8e1d5; border-radius: 8px; }
+  .progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, var(--gold), var(--teal)); transition: width .4s; }
+  .image-result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .image-result img { display: block; width: 100%; height: 210px; object-fit: contain; background: #eee8dc; border-radius: 8px; }
+  .match-item { padding: 12px; background: #f7f1e7; border: 1px solid #e3d6c1; border-radius: 10px; }
+  .match-title { display: flex; justify-content: space-between; gap: 10px; color: var(--teal-deep); font-size: 13px; font-weight: 600; }
+  .match-score { color: #8d7853; font-size: 10px; white-space: nowrap; }
+  .match-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 10px; font-size: 10px; font-weight: 400; letter-spacing: 0; }
+  .match-tag-physical { color: #5e4a2a; background: #efe0bd; }
+  .match-tag-virtual { color: #2f5b52; background: #cde2da; }
+  .match-desc { margin-top: 7px; color: #6e6a5f; font-size: 11px; line-height: 1.8; }
+  /* ---- 纹样素材图：bot 回答后自动附上图卡 ---- */
+  .pattern-strip { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pattern-card {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 6px;
+    background: #f7f1e7; border: 1px solid #e3d6c1; border-radius: 8px;
+    max-width: 96px;
+    text-decoration: none; color: inherit;
+    transition: transform .15s;
+  }
+  .pattern-card:hover { transform: translateY(-1px); border-color: #c9a96b; }
+  .pattern-card img {
+    width: 84px; height: 84px; object-fit: cover;
+    border-radius: 5px; background: #eee8dc;
+    border: 1px solid #ddd0ba;
+  }
+  .pattern-card .pattern-name { font-size: 11px; color: var(--teal-deep); text-align: center; line-height: 1.3; }
+  .pattern-card .pattern-meta { font-size: 9px; color: #a99165; letter-spacing: .5px; }
+  .pattern-card.garment-card { max-width: 108px; }
+  .pattern-card.garment-card img { width: 94px; height: 124px; }
+  .pattern-strip-title { font-size: 10px; color: #a99165; margin: 10px 0 6px; letter-spacing: 1.5px; }
+
+  @media (max-width: 900px) {
+    .workspace { grid-template-columns: 1fr; padding: 18px; }
+    .side-panel { display: none; }
+    .brand-title span { display: none; }
+  }
+  @media (max-width: 640px) {
+    .image-result { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .topbar { height: 66px; padding: 0 17px; }
+    .brand { gap: 11px; }
+    .brand-mark { width: 35px; height: 35px; font-size: 19px; }
+    .brand-eyebrow { display: none; }
+    .brand-title { font-size: 17px; }
+    .status { padding: 7px 10px; font-size: 10px; }
+    .workspace { height: calc(100vh - 66px); padding: 0; }
+    .chat-panel { border: 0; border-radius: 0; }
+    .chat-head { padding: 13px 17px; }
+    .chat-head-sub, .online { display: none; }
+    .chat { padding: 20px 16px; }
+    .welcome h1 { font-size: 29px; letter-spacing: 2px; }
+    .welcome-seal { width: 42px; height: 42px; font-size: 21px; right: 5px; }
+    .msg { max-width: 94%; }
+    .image-card { min-width: 0; }
+    .avatar { width: 27px; height: 27px; flex-basis: 27px; }
+    .bubble { font-size: 13px; padding: 11px 13px; }
+    .composer-wrap { padding: 10px 12px; }
+    .shortcut, .composer-note { display: none; }
+    .composer-bottom { justify-content: flex-end; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">敦</div>
+      <div>
+        <div class="brand-eyebrow">DUNHUANG · ATTIRE</div>
+        <div class="brand-title">千载衣冠<span>敦煌襦裙智能体</span></div>
+      </div>
+    </div>
+    <div class="status" id="stat"><span class="status-dot"></span><span>正在连接知识库</span></div>
+  </header>
+
+  <main class="workspace">
+    <aside class="side-panel">
+      <div class="side-heading">
+        <span class="section-kicker">FIND YOUR STYLE</span>
+        <h2>从一个问题开始</h2>
+        <p>说说你的身形、场合与偏好，<br>一起寻找适合你的唐代衣冠。</p>
+      </div>
+      <div class="question-head">
+        <span class="question-head-label">试试这些问题</span>
+        <button type="button" class="question-refresh" id="refreshQuestions" title="换一批问题">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        </button>
+      </div>
+      <div class="question-list" id="questionList"></div>
+      <div class="culture-note">
+        <span class="note-label">纹样讲解 · 四段式</span>
+        <p>敦煌出处 / 文化内涵<br>卖点话术 / 适用人群与场景</p>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <div class="chat-head">
+        <div>
+          <div class="chat-head-title">衣冠顾问</div>
+          <div class="chat-head-sub">形制推荐 · 纹样释义 · 配色搭配</div>
+        </div>
+        <span class="online">智能导购在线</span>
+      </div>
+
+      <div class="chat" id="chat">
+        <section class="welcome">
+          <div class="welcome-kicker">A JOURNEY THROUGH TANG</div>
+          <h1>穿一袭襦裙，<br>遇见千年敦煌。</h1>
+          <p>我是你的敦煌襦裙导购。告诉我你的身形、场合、预算或纹样偏好，也可以问我壁画纹样的出处与故事。</p>
+          <div class="capabilities"><span>形制推荐</span><span>文化讲解</span><span>配色建议</span><span>整套搭配</span></div>
+          <div class="welcome-seal">唐</div>
+        </section>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="input" placeholder="例如：我想选一套适合中秋出游的襦裙……" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send();}"></textarea>
+          <div class="composer-bottom">
+            <span class="shortcut"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行</span>
+            <div class="composer-actions">
+              <select id="imageCat" class="image-cat" title="选择成品图分类">
+                <option value="all">全部成品图</option>
+              </select>
+              <button id="imageBtn" type="button" onclick="searchImages()">从成品库找图</button>
+              <button id="sendBtn" type="button" onclick="send()"><span>发送</span><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="composer-note">回答基于当前知识库生成，洞窟出处仅引用已有资料</p>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const input = document.getElementById('input');
+  const chat = document.getElementById('chat');
+  const sendBtn = document.getElementById('sendBtn');
+  const imageBtn = document.getElementById('imageBtn');
+  let history = [];
+
+  fetch('/api/stats').then(r => r.json()).then(d => {
+    document.getElementById('stat').innerHTML =
+      `<span class="status-dot"></span><span>${d.chunk_count} 个知识块 · ${d.image_count || 0} 张成品图 · ${d.embedding_dim} 维向量</span>`;
+  }).catch(() => {
+    document.getElementById('stat').innerHTML = '<span class="status-dot"></span><span>知识库未连接</span>';
+  });
+
+  // 成品图分类下拉框初始化：从后端拉可用分类，显示各分类图片数
+  fetch('/api/image_categories').then(r => r.json()).then(d => {
+    const sel = document.getElementById('imageCat');
+    sel.innerHTML = '';
+    (d.categories || []).forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.key;
+      opt.textContent = `${c.label}（${c.count}）`;
+      sel.appendChild(opt);
+    });
+  }).catch(() => {});
+
+  function ask(el) {
+    input.value = el.dataset.question || el.textContent.trim();
+    send();
+  }
+
+  // ---------- 推荐问题：动态拉取 + 自动刷新 ----------
+  let _suggestionsTimer = null;
+
+  async function loadSuggestions() {
+    const list = document.getElementById('questionList');
+    const btn = document.getElementById('refreshQuestions');
+    if (btn) { btn.disabled = true; btn.classList.add('spinning'); }
+    list.innerHTML = '<div style="color:#aebbb3;font-size:12px;padding:12px 0 4px;">正在从知识库生成推荐问题……</div>';
+    try {
+      const resp = await fetch('/api/suggestions?count=6');
+      const data = await resp.json();
+      const items = data.suggestions || [];
+      list.innerHTML = '';
+      items.forEach((it, i) => {
+        const no = String(i + 1).padStart(2, '0');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'question';
+        btn.dataset.question = it.data_question;
+        btn.innerHTML = `<span class="question-no">${no}</span><span>${it.text}</span><span class="question-arrow">→</span>`;
+        btn.onclick = function () { ask(this); };
+        list.appendChild(btn);
+      });
+    } catch (e) {
+      list.innerHTML = '<div style="color:#c5a773;font-size:11px;padding:12px 0;">推荐问题加载失败：' + e.message + '</div>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.classList.remove('spinning'); }
+    }
+  }
+
+  function startSuggestionsAutoRefresh() {
+    loadSuggestions();
+    // 30 秒自动刷新一次（用户无操作时）
+    if (_suggestionsTimer) clearInterval(_suggestionsTimer);
+    _suggestionsTimer = setInterval(loadSuggestions, 30000);
+  }
+
+  // 绑定刷新按钮
+  document.getElementById('refreshQuestions').onclick = loadSuggestions;
+  // 页面加载时先拉一次
+  startSuggestionsAutoRefresh();
+
+  function addMsg(role, text, retrieved, patterns, garments) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = role === 'user' ? '我' : '敦';
+
+    const content = document.createElement('div');
+    content.className = 'msg-content';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerText = text;
+    content.appendChild(bubble);
+
+    if (patterns && patterns.length) {
+      const title = document.createElement('div');
+      title.className = 'pattern-strip-title';
+      title.textContent = '配套纹样素材图';
+      content.appendChild(title);
+      const strip = document.createElement('div');
+      strip.className = 'pattern-strip';
+      patterns.forEach(p => {
+        const a = document.createElement('a');
+        a.className = 'pattern-card';
+        a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+        const img = document.createElement('img');
+        img.src = p.url; img.alt = p.name + '(' + p.dz + ')'; img.loading = 'lazy';
+        const nm = document.createElement('span'); nm.className = 'pattern-name'; nm.textContent = p.name;
+        const meta = document.createElement('span'); meta.className = 'pattern-meta';
+        meta.textContent = p.dz + (p.is_ai ? ' · AI' : '');
+        a.appendChild(img); a.appendChild(nm); a.appendChild(meta);
+        strip.appendChild(a);
+      });
+      content.appendChild(strip);
+    }
+
+    if (garments && garments.length) {
+      const title = document.createElement('div');
+      title.className = 'pattern-strip-title';
+      title.textContent = '相关成品服装';
+      content.appendChild(title);
+      const strip = document.createElement('div');
+      strip.className = 'pattern-strip';
+      garments.forEach(g => {
+        const a = document.createElement('a');
+        a.className = 'pattern-card garment-card';
+        a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
+        a.title = g.description || g.title;
+        const img = document.createElement('img');
+        img.src = g.url; img.alt = g.title; img.loading = 'lazy';
+        const nm = document.createElement('span'); nm.className = 'pattern-name'; nm.textContent = g.title;
+        const meta = document.createElement('span'); meta.className = 'pattern-meta';
+        meta.textContent = g.match_percent + '%';
+        a.appendChild(img); a.appendChild(nm); a.appendChild(meta);
+        strip.appendChild(a);
+      });
+      content.appendChild(strip);
+    }
+
+    if (retrieved && retrieved.length) {
+      const box = document.createElement('div');
+      box.className = 'retrieved';
+      const rtitle = document.createElement('span');
+      rtitle.className = 'retrieved-title';
+      rtitle.textContent = '本次参考资料';
+      box.appendChild(rtitle);
+      retrieved.forEach(item => {
+        const source = document.createElement('span');
+        source.className = 'src';
+        source.textContent = `${item.source} · 相似度 ${item.score}`;
+        box.appendChild(source);
+      });
+      content.appendChild(box);
+    }
+
+    div.appendChild(avatar);
+    div.appendChild(content);
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function createImageCard() {
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.innerHTML = `
+      <div class="avatar">敦</div>
+      <div class="msg-content">
+        <div class="bubble image-card">
+          <div class="image-card-title">成品服装图推荐</div>
+          <div class="image-status">正在准备检索任务</div>
+          <div class="progress-track"><div class="progress-bar"></div></div>
+          <div class="image-result"></div>
+        </div>
+      </div>`;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    return div;
+  }
+
+  function setImageStatus(card, text, progress, isError = false) {
+    const status = card.querySelector('.image-status');
+    status.textContent = text;
+    status.classList.toggle('error', isError);
+    card.querySelector('.progress-bar').style.width = `${progress || 0}%`;
+  }
+
+  function resetImageButton() {
+    imageBtn.disabled = false;
+    imageBtn.textContent = '从成品库找图';
+  }
+
+  function showImageError(card, text) {
+    setImageStatus(card, text, 0, true);
+    resetImageButton();
+  }
+
+  async function searchImages() {
+    const desc = input.value.trim();
+    if (!desc || imageBtn.disabled) {
+      if (!desc) input.focus();
+      return;
+    }
+    const catSel = document.getElementById('imageCat');
+    const category = catSel.value || 'all';
+    const catText = catSel.selectedOptions[0].textContent.trim();
+    addMsg('user', '从成品库找图：' + desc + '（分类：' + catText + '）');
+    input.value = '';
+    const card = createImageCard();
+    const titleEl = card.querySelector('.image-card-title');
+    titleEl.textContent = '成品服装图推荐 · ' + catText;
+    imageBtn.disabled = true;
+    imageBtn.textContent = '检索中…';
+    setImageStatus(card, '正在从本地成品图库中检索……', 8);
+
+    try {
+      const resp = await fetch('/api/search_images', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({desc: desc, category: category})
+      });
+      const data = await resp.json();
+      if (data.error) {
+        showImageError(card, data.error);
+        return;
+      }
+      const result = card.querySelector('.image-result');
+      result.innerHTML = '';
+      const catLabel = {'physical': '实体', 'virtual': '虚拟'}[data.category] || '';
+      (data.matches || []).forEach(item => {
+        const box = document.createElement('div');
+        box.className = 'match-item';
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const image = document.createElement('img');
+        image.src = item.url;
+        image.alt = item.title;
+        link.appendChild(image);
+        const title = document.createElement('div');
+        title.className = 'match-title';
+        title.innerHTML = '<span></span><span class="match-score"></span>';
+        title.firstElementChild.textContent = item.title;
+        title.lastElementChild.textContent = `匹配度 ${item.match_percent}%`;
+        if (catLabel) {
+          const tag = document.createElement('span');
+          tag.className = 'match-tag match-tag-' + (item.category || category);
+          tag.textContent = item.category === 'virtual' ? '虚拟服装' : '实体服装';
+          title.appendChild(tag);
+        }
+        const descEl = document.createElement('div');
+        descEl.className = 'match-desc';
+        descEl.textContent = item.description || '暂无描述';
+        box.appendChild(link);
+        box.appendChild(title);
+        box.appendChild(descEl);
+        result.appendChild(box);
+      });
+      setImageStatus(card, data.message || '检索完成', 100);
+      resetImageButton();
+      // 滚动到卡片顶部：图片较高时先看到标题和第一排结果，而不是底部
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      showImageError(card, '图片检索请求失败：' + e.message);
+    }
+  }
+
+  async function send() {
+    const q = input.value.trim();
+    if (!q || sendBtn.disabled) return;
+    addMsg('user', q);
+    input.value = '';
+    sendBtn.disabled = true;
+    sendBtn.firstElementChild.textContent = '思考中';
+
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({query: q, history: history})
+      });
+      const data = await resp.json();
+      if (data.error) {
+        addMsg('bot', data.error);
+      } else {
+        addMsg('bot', data.answer, data.retrieved, data.patterns, data.garments);
+        history.push({role: 'user', content: q});
+        history.push({role: 'assistant', content: data.answer});
+        if (history.length > 8) history = history.slice(-8);
+        // 回答成功后刷新侧边栏推荐问题
+        loadSuggestions();
+      }
+    } catch (e) {
+      addMsg('bot', '请求失败：' + e.message);
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.firstElementChild.textContent = '发送';
+      input.focus();
+    }
+  }
+</script>
+</body>
+</html>

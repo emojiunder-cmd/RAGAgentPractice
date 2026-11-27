@@ -1,0 +1,28 @@
+# ===== 密钥（绝不提交） =====
+.env
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ===== 依赖模型 / 缓存 =====
+.cache/
+
+# ===== 系统与 IDE 垃圾 =====
+.DS_Store
+Thumbs.db
+.trae/
+.screenshots/
+__MACOSX/
+
+# ===== 图片：仓库里统一使用压缩后的 jpg，原始 png 不入库 =====
+static/garment_images/**/*.png
+static/garment_images/*.png
+
+# ===== 打包残留 =====
+knowledge.zip
+
+# ===== 生图临时输出 =====
+liblib-ai-signature-agent/

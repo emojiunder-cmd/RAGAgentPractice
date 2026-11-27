@@ -1,0 +1,104 @@
+{
+  "DZ02": {
+    "name": "卷草纹",
+    "url": "/static/pattern_images/DZ02_卷草纹.jpg",
+    "source_file": "DZ02_juancao_bianshi_linmo.jpg",
+    "is_ai": false
+  },
+  "DZ03": {
+    "name": "宝相花",
+    "url": "/static/pattern_images/DZ03_宝相花.jpg",
+    "source_file": "DZ03_baoxianghua_yongtai.jpg",
+    "is_ai": false
+  },
+  "DZ04": {
+    "name": "飞天",
+    "url": "/static/pattern_images/DZ04_飞天.jpg",
+    "source_file": "DZ04_feitian_320ku.jpg",
+    "is_ai": false
+  },
+  "DZ05": {
+    "name": "九色鹿",
+    "url": "/static/pattern_images/DZ05_九色鹿.jpg",
+    "source_file": "DZ05_jiuselu_257ku.jpg",
+    "is_ai": false
+  },
+  "DZ06": {
+    "name": "团花纹",
+    "url": "/static/pattern_images/DZ06_团花纹.jpg",
+    "source_file": "DZ06_tuanhua_daying_museum.jpg",
+    "is_ai": false
+  },
+  "DZ07": {
+    "name": "联珠纹",
+    "url": "/static/pattern_images/DZ07_联珠纹.jpg",
+    "source_file": "DZ07_lianzhu_duilu_jin.jpg",
+    "is_ai": false
+  },
+  "DZ08": {
+    "name": "云纹",
+    "url": "/static/pattern_images/DZ08_云纹.jpg",
+    "source_file": "DZ08_yunwen_liuyun_jubu.jpg",
+    "is_ai": false
+  },
+  "DZ09": {
+    "name": "莲花纹",
+    "url": "/static/pattern_images/DZ09_莲花纹.jpg",
+    "source_file": "DZ09_lianhua_329ku.jpg",
+    "is_ai": false
+  },
+  "DZ10": {
+    "name": "三兔共耳",
+    "url": "/static/pattern_images/DZ10_三兔共耳.jpg",
+    "source_file": "DZ10_santu_407ku.jpg",
+    "is_ai": false
+  },
+  "DZ14": {
+    "name": "翼马纹",
+    "url": "/static/pattern_images/DZ14_翼马纹.jpg",
+    "source_file": "DZ14_yima_lianzhu_jinpao.jpg",
+    "is_ai": false
+  },
+  "DZ16": {
+    "name": "璎珞纹",
+    "url": "/static/pattern_images/DZ16_璎珞纹.jpg",
+    "source_file": "DZ16_yingluo_57ku.jpg",
+    "is_ai": false
+  },
+  "DZ01": {
+    "name": "藻井纹",
+    "url": "/static/pattern_images/DZ01_藻井纹.jpg",
+    "source_file": "DZ09_lianhua_329ku.jpg",
+    "is_ai": false
+  },
+  "DZ11": {
+    "name": "瑞兽纹",
+    "url": "/static/pattern_images/DZ11_瑞兽纹.jpg",
+    "source_file": "AI_DZ11_ruishou_panlong.jpg",
+    "is_ai": true
+  },
+  "DZ12": {
+    "name": "茶花纹",
+    "url": "/static/pattern_images/DZ12_茶花纹.jpg",
+    "source_file": "AI_DZ12_chahua_tuanhua.jpg",
+    "is_ai": true
+  },
+  "DZ13": {
+    "name": "石榴葡萄纹",
+    "url": "/static/pattern_images/DZ13_石榴葡萄纹.jpg",
+    "source_file": "AI_DZ13_shiliu_putao.jpg",
+    "is_ai": true
+  },
+  "DZ15": {
+    "name": "雁衔纹",
+    "url": "/static/pattern_images/DZ15_雁衔纹.jpg",
+    "source_file": "AI_DZ15_yanxian_lianzhu.jpg",
+    "is_ai": true
+  },
+  "DZ17": {
+    "name": "垂角纹",
+    "url": "/static/pattern_images/DZ17_垂角纹.jpg",
+    "source_file": "AI_DZ17_chuijiao_bianshi.jpg",
+    "is_ai": true
+  }
+}

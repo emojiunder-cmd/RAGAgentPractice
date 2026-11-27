@@ -1,0 +1,6 @@
+flask
+openpyxl
+sentence-transformers
+openai
+numpy
+requests
